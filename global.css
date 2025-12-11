@@ -1,0 +1,568 @@
+/* ESTILOS GERAIS */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Modo Claro */
+body.light-mode {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Modo Escuro */
+body.dark-mode {
+    background-color: #1a1a2e;
+    color: #f0f0f0;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.theme-toggle button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    background-color: #4ecdc4;
+    color: white;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #4ecdc4;
+}
+
+/* SISTEMA DE JOGADORES */
+.sistema-jogadores {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .sistema-jogadores {
+    background-color: rgba(25, 25, 40, 0.8);
+}
+
+.light-mode .sistema-jogadores {
+    background-color: rgba(240, 240, 240, 0.9);
+    border-color: #ddd;
+}
+
+.controles-jogadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.jogador-info {
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .jogador-info {
+    background-color: rgba(40, 40, 60, 0.9);
+}
+
+.light-mode .jogador-info {
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.jogador-info.vez-atual {
+    border: 2px solid #4ecdc4;
+    box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+}
+
+.indicador-jogador {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.jogador-vermelho .indicador-jogador { background-color: #ff6b6b; }
+.jogador-azul .indicador-jogador { background-color: #45b7d1; }
+.jogador-verde .indicador-jogador { background-color: #96e6a1; }
+.jogador-amarelo .indicador-jogador { background-color: #ffe66d; }
+
+.nome-jogador {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.energia-jogador {
+    font-size: 18px;
+    font-weight: 700;
+    color: #4ecdc4;
+}
+
+.contador-formiga-jogador {
+    font-size: 13px;
+    color: #888;
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+/* MODO POSICIONAMENTO */
+.modo-posicionamento {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* BOTÕES */
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-terminar-jogada {
+    background-color: #9b59b6;
+    color: white;
+    margin: 20px auto;
+    display: block;
+}
+
+.btn-terminar-jogada:hover:not(:disabled) {
+    background-color: #8e44ad;
+    transform: translateY(-2px);
+}
+
+.btn-terminar-jogada:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+}
+
+.btn-tabuleiro {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* SELEÇÃO DE FORMIGAS */
+.seletores-formigas-jogadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.seletor-formiga-jogador {
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid;
+}
+
+.dark-mode .seletor-formiga-jogador {
+    background-color: rgba(40, 40, 60, 0.9);
+    border-color: #4ecdc4;
+}
+
+.light-mode .seletor-formiga-jogador {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.seletor-formiga-jogador h4 {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.jogador-cor-mini {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.seletor-formiga-jogador select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    background-color: white;
+    color: #333;
+}
+
+.dark-mode .seletor-formiga-jogador select {
+    background-color: #2a2a3a;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+.info-formiga {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.info-formiga div {
+    padding: 8px;
+    border-radius: 6px;
+    border-left: 3px solid #4ecdc4;
+    font-size: 13px;
+}
+
+.dark-mode .info-formiga div {
+    background-color: rgba(50, 50, 70, 0.5);
+}
+
+.light-mode .info-formiga div {
+    background-color: #f8f8f8;
+}
+
+/* LAYOUT PRINCIPAL */
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto 25px;
+}
+
+.left-panel, .center-panel, .right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CONTADOR DE TURNO */
+.contador-turno {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.dark-mode .contador-turno {
+    background-color: rgba(40, 40, 60, 0.9);
+}
+
+.light-mode .contador-turno {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.valor-turno {
+    font-size: 36px;
+    font-weight: 700;
+    color: #4ecdc4;
+}
+
+/* ÁREA DO TABULEIRO */
+#canvas-container {
+    position: relative;
+    margin: 20px auto;
+    width: 500px;
+    height: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.dark-mode #canvas-container {
+    background-color: rgba(25, 25, 35, 0.9);
+}
+
+.light-mode #canvas-container {
+    background-color: #e0e0e0;
+}
+
+.hex-valor {
+    position: absolute;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+    background-color: rgba(0,0,0,0.6);
+    padding: 2px 6px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* CARTAS DE FORMIGA - TAMANHO AUMENTADO */
+.carta-container {
+    width: 100%;
+    max-width: 280px;
+    margin: 10px auto;
+}
+
+.carta-imagem {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* SISTEMA DE ENERGIA */
+.energia-container {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.dark-mode .energia-container {
+    background-color: rgba(40, 40, 60, 0.9);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light-mode .energia-container {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.contador-energia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.valor-energia {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffe66d;
+    min-width: 80px;
+}
+
+.btn-energia {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.btn-diminuir {
+    background-color: #e74c3c;
+}
+
+/* MENU DE FORMIGAS */
+.menu-formigas {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.dark-mode .menu-formigas {
+    background-color: rgba(40, 40, 60, 0.9);
+}
+
+.light-mode .menu-formigas {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.contador-formigas-menu {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.icone-formiga {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.formiga-carnivora { background-color: #8B0000; }
+.formiga-herbivora { background-color: #228B22; }
+.formiga-onivora { background-color: #FF8C00; }
+
+.formigueiro-icones-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.formigueiro-icone {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* INSTRUÇÕES */
+.instrucoes-formiga {
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.dark-mode .instrucoes-formiga {
+    background-color: rgba(40, 40, 60, 0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light-mode .instrucoes-formiga {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+}
+
+/* SISTEMAS MODAIS */
+.dados-container,
+.sistema-combate,
+.salto-mandibular {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 30px;
+    border-radius: 15px;
+    z-index: 2000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    min-width: 350px;
+    border: 2px solid #4ecdc4;
+}
+
+.dark-mode .dados-container,
+.dark-mode .sistema-combate,
+.dark-mode .salto-mandibular {
+    background-color: rgba(40, 40, 60, 0.95);
+}
+
+.light-mode .dados-container,
+.light-mode .sistema-combate,
+.light-mode .salto-mandibular {
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* BOTÃO DE ATAQUE */
+.btn-atacar-formiga {
+    position: absolute;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 2000;
+    animation: pulsarAtaque 2s infinite;
+}
+
+@keyframes pulsarAtaque {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.btn-atacar-formiga.visivel {
+    display: block;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1200px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+    
+    .center-panel {
+        order: 2;
+    }
+    
+    .controles-jogadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .seletores-formigas-jogadores {
+        grid-template-columns: 1fr;
+    }
+    
+    .controles-jogadores {
+        grid-template-columns: 1fr;
+    }
+    
+    #canvas-container {
+        width: 400px;
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    #canvas-container {
+        width: 300px;
+        height: 300px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    .dados-container,
+    .sistema-combate,
+    .salto-mandibular {
+        min-width: 280px;
+        padding: 20px;
+    }
+}

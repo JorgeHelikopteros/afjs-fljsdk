@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formiguerra - Jogo Estratégico de Formigas</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+</head>
+<body class="dark-mode">
+    <h1>Formiguerra - Jogo Estratégico de Formigas</h1>
+    
+    <div class="theme-toggle">
+        <button id="btnToggleTheme">🌙 Modo Escuro</button>
+    </div>
+    
+    <!-- Sistema de Jogadores -->
+    <div class="sistema-jogadores">
+        <div class="controles-jogadores" id="controlesJogadores"></div>
+        <div class="modo-posicionamento" id="modoPosicionamento">
+            <span id="textoPosicionamento">Jogador 1: Posicione seu formigueiro!</span>
+        </div>
+    </div>
+    
+    <!-- Seletores de Formiga por Jogador -->
+    <div class="seletores-formigas-jogadores" id="seletoresFormigasJogadores"></div>
+    
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="contador-turno">
+                <h3>Turno Atual</h3>
+                <div class="valor-turno" id="turnoAtual">1</div>
+            </div>
+            
+            <div class="sistema-energia" id="sistemaEnergiaJogador"></div>
+            
+            <div class="carta-container" id="cartaJogadorAtual"></div>
+        </div>
+        
+        <div class="center-panel">
+            <div class="controls">
+                <button class="btn-tabuleiro" id="btnGerarTabuleiro">🔄 Gerar Novo Tabuleiro</button>
+            </div>
+            
+            <div class="instrucoes-formiga" id="instrucoesFormiga">
+                <strong id="instrucoesTitulo">Instruções de Interação</strong><br>
+                <span id="instrucoesDetalhes">
+                    1. <strong>Selecione uma formiga</strong> no seletor do seu jogador<br>
+                    2. <strong>Clique</strong> em hexágono válido para colocar o FORMIGUEIRO (fase de posicionamento)<br>
+                    3. <strong>Clique</strong> em hexágono vazio adjacente: Coloca formiga selecionada<br>
+                    4. <strong>Clique duplo</strong> em hexágono vazio: Coloca ponto de extração ATIVO (se conectado)<br>
+                    5. <strong>Clique duplo</strong> em formiga/ponto: Remove<br>
+                    6. <strong>Clique</strong> no formigueiro: Adiciona formiga ao formigueiro OU move formiga para dentro<br>
+                    7. Para mover formiga: Clique na formiga no tabuleiro, depois clique em qualquer espaço válido<br>
+                    8. <strong>Clique em formiga inimiga</strong> para ver botão de ataque adjacente<br>
+                    9. <strong>Tecla N:</strong> Liga/Desliga números no tabuleiro
+                </span>
+            </div>
+            
+            <div id="canvas-container"></div>
+            
+            <button class="btn-terminar-jogada" id="btnTerminarJogada" disabled>✅ Terminar Jogada</button>
+        </div>
+        
+        <div class="right-panel">
+            <div class="menu-formigas">
+                <h3 id="tituloFormigueiroJogador">Formigas do Jogador Atual</h3>
+                <div class="contador-formigas-menu" id="contadorFormigasMenu"></div>
+                
+                <div id="formigueiroIconesContainer">
+                    <div class="formigueiro-icones-titulo">Formigas no Formigueiro</div>
+                    <div class="formigueiro-icones-container" id="formigueiroIcones"></div>
+                    <button class="btn-voltar-formigueiro" id="btnMoverParaFormigueiro">📥 Mover formiga para o formigueiro</button>
+                </div>
+                
+                <div class="info-formigueiro">
+                    <strong>Formigas no formigueiro:</strong> <span id="formigasArmazenadas">0</span> |
+                    <strong>Formigas no tabuleiro:</strong> <span id="formigasNoTabuleiroContador">0</span> |
+                    <strong>Total:</strong> <span id="totalFormigas">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Menu de Cartas Ativas -->
+    <div class="menu-cartas-ativas" id="menuCartasAtivas" style="display: none;">
+        <h3>📜 Cartas Ativas</h3>
+        <div class="cartas-ativas-container" id="cartasAtivasContainer"></div>
+    </div>
+    
+    <!-- Sistema de Dados -->
+    <div class="dados-container" id="dadosContainer">
+        <div class="dados-titulo" id="dadosTitulo">🎲 Rolagem de Dados</div>
+        <div class="dados-jogadores" id="dadosJogadores"></div>
+        <button class="btn-confirmar-dados" id="btnConfirmarDados">Confirmar</button>
+    </div>
+
+    <!-- Sistema de Combate -->
+    <div class="sistema-combate" id="sistemaCombate">
+        <div class="combate-container">
+            <div class="combate-titulo">⚔️ Sistema de Combate</div>
+            <button class="btn-fechar-combate" id="btnFecharCombate">×</button>
+            
+            <div class="combate-participantes">
+                <div class="combate-jogador" id="combateAtacante">
+                    <div class="combate-rotulo">Atacante</div>
+                    <div class="combate-info" id="infoAtacante"></div>
+                </div>
+                
+                <div class="vs-text">VS</div>
+                
+                <div class="combate-jogador" id="combateDefensor">
+                    <div class="combate-rotulo">Defensor</div>
+                    <div class="combate-info" id="infoDefensor"></div>
+                </div>
+            </div>
+            
+            <div class="combate-dados">
+                <div class="dado-container">
+                    <div class="dado-titulo">Atacante (D20)</div>
+                    <div class="dado" id="dadoAtacante">?</div>
+                    <div class="dado-calculo" id="calculoAtacante"></div>
+                </div>
+                
+                <div class="dado-container">
+                    <div class="dado-titulo">Defensor (D20)</div>
+                    <div class="dado" id="dadoDefensor">?</div>
+                    <div class="dado-calculo" id="calculoDefensor"></div>
+                </div>
+            </div>
+            
+            <div class="combate-resultado" id="combateResultado"></div>
+            
+            <div class="combate-botoes">
+                <button class="btn-combate" id="btnConfirmarCombate">⚔️ Confirmar Combate</button>
+                <button class="btn-combate btn-cancelar" id="btnCancelarCombate">❌ Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de Salto Mandibular -->
+    <div class="salto-mandibular" id="saltoMandibular">
+        <div class="salto-container">
+            <div class="salto-titulo">🦗 Salto Mandibular</div>
+            <div class="salto-descricao">Odontomachus pode tentar sobreviver ao ataque!</div>
+            
+            <div class="salto-dados">
+                <div class="dado-salto" id="dadoSalto">?</div>
+                <div class="salto-resultado" id="resultadoSalto"></div>
+            </div>
+            
+            <div class="salto-botoes">
+                <button class="btn-salto" id="btnTentarSalto">🎲 Tentar Salto (20⚡)</button>
+                <button class="btn-salto btn-cancelar" id="btnCancelarSalto">❌ Não Usar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js" type="module"></script>
+</body>
+</html>

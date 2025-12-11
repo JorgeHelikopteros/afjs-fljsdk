@@ -1,0 +1,56 @@
+/* Modo Claro - cores específicas */
+body.light-mode {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+body.light-mode .sistema-jogadores {
+    background-color: rgba(240, 240, 240, 0.9);
+    border-color: #ddd;
+}
+
+body.light-mode .jogador-info {
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+body.light-mode .seletor-formiga-jogador {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+body.light-mode .contador-turno {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+body.light-mode .energia-container {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+body.light-mode .menu-formigas {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+body.light-mode .instrucoes-formiga {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+}
+
+body.light-mode #canvas-container {
+    background-color: #e0e0e0;
+}
+
+body.light-mode .hex-valor {
+    color: #333;
+    background-color: rgba(255,255,255,0.8);
+}
+
+body.light-mode .dados-container,
+body.light-mode .sistema-combate,
+body.light-mode .salto-mandibular {
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
